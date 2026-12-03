@@ -27,3 +27,7 @@ output/
 .vscode/
 .idea/
 .DS_Store
+
+# examples/compose.yml setup
+examples/central/
+examples/password.txt

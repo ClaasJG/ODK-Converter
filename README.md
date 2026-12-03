@@ -38,3 +38,7 @@ The container runs as uid 10001, so `/output` must be writable for it.
 
 ## Please
 - Run only one instance per project.
+
+## Running with ODK Central
+
+See [examples/README.md](examples/README.md) for a compose setup that starts Central and the converter together.

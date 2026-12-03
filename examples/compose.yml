@@ -1,0 +1,23 @@
+# Adds odk-converter to ODK Central. Setup: see README.md in this folder.
+# Use it after Central's own file:
+#   docker compose -f central/docker-compose.yml -f compose.yml up -d
+# Paths are relative to central/, and central/.env is read automatically.
+services:
+  converter:
+    image: ghcr.io/claasjg/odk-converter:latest
+    depends_on: [service]
+    restart: always
+    environment:
+      ODK_CENTRAL_URL: http://service:8383
+      ODK_CENTRAL_USER: ${SYSADMIN_EMAIL}
+      ODK_CENTRAL_PASSWORD_FILE: /run/secrets/odk_password
+      ODK_PROJECT: Test
+      TZ: Europe/Berlin
+    secrets: [odk_password]
+    volumes:
+      - ../templates:/templates:ro
+      - ../output:/output
+
+secrets:
+  odk_password:
+    file: ../password.txt
