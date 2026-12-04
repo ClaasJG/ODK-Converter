@@ -1,10 +1,6 @@
-.venv
+*
+!pyproject.toml
+!poetry.lock
+!README.md
+!src/
 **/__pycache__
-**/*.pyc
-.pytest_cache
-.ruff_cache
-dist
-tests
-poetry.toml
-*.env
-.env*
